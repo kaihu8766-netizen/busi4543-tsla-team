@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUSI4543 Team Report — Tesla, Inc. (NASDAQ: TSLA)</title>
+  <meta name="description" content="Group 5 final buy-side equity research report on Tesla, Inc. for BUSI4543 Corporate Finance.">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f5f7fa; color: #1b2430;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .report-page .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    .report-page .site-header { background: #0f172a; color: #fff; padding: 14px 0; }
+    .report-page .site-header .wrap { display: flex; align-items: center; gap: 22px; }
+    .report-page .site-header a { display: inline-flex; align-items: center; justify-content: center;
+      box-sizing: border-box; flex-shrink: 0; padding: 9px 16px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px; background: transparent; color: #fff; text-decoration: none; font-size: 14px; }
+    .report-page .site-header a:hover { background: rgba(255,255,255,.08); }
+    .report-page .site-header a:focus-visible { outline: 2px solid #fda4af; outline-offset: 3px; }
+    .report-page .site-header-title { font-weight: 700; font-size: 17px; flex: 1; min-width: 0; }
+    .report-page .site-header-nav { display: flex; gap: 18px; flex-shrink: 0; }
+    .report-page .site-header-nav a { padding: 9px 18px; background: #f43f5e; border-color: transparent;
+      font-weight: 700; box-shadow: 0 4px 12px rgba(244,63,94,.22); }
+    .report-page .site-header-nav a:hover { background: #e11d48; }
+    .report-page .hero { position: relative; overflow: hidden; color: #fff;
+      background: radial-gradient(circle at 82% 18%, rgba(244,63,94,.34), transparent 34%),
+        linear-gradient(135deg, #0f172a 0%, #17263d 58%, #365a7e 100%); }
+    .report-page .hero-inner { padding: 76px 28px 64px; }
+    .report-page .hero-kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+      color: #fda4af; font-weight: 700; }
+    .report-page .hero h1 { font-size: 58px; line-height: 1.05; margin: 12px 0 0; max-width: 900px; }
+    .report-page .hero .zh { font-size: 19px; color: rgba(255,255,255,.82); margin-top: 12px; }
+    .report-page .hero .lede { font-size: 18px; line-height: 1.55; margin-top: 18px; max-width: 820px;
+      color: rgba(255,255,255,.92); }
+    .report-page .hero .meta { font-size: 14px; color: rgba(255,255,255,.75); margin-top: 18px; line-height: 1.6; }
+    .report-page .note { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #0e7c86;
+      border-radius: 10px; padding: 16px 20px; font-size: 15px; line-height: 1.55; color: #334155;
+      margin: 28px 0 0; }
+    .report-page .sec { margin-top: 44px; }
+    .report-page .sec h2 { font-size: 26px; margin: 0; }
+    .report-page .sec .sub { font-size: 15px; color: #64748b; margin-top: 6px; line-height: 1.5; }
+    .report-page .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+    .report-page .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px;
+      box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+    .report-page .card .num { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: #0e7c86; }
+    .report-page .card h3 { font-size: 20px; line-height: 1.25; margin: 8px 0 0; }
+    .report-page .card p { font-size: 15px; line-height: 1.55; color: #334155; margin: 10px 0 0; }
+    .report-page .contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .report-page .contents article { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+    .report-page .contents .num { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #e11d48; }
+    .report-page .contents h3 { font-size: 17px; line-height: 1.35; margin: 7px 0 0; }
+    .report-page .contents p { font-size: 14px; line-height: 1.55; color: #64748b; margin: 7px 0 0; }
+    .report-page .reader { margin-top: 20px; background: #0f172a; border-radius: 14px; padding: 14px;
+      box-shadow: 0 12px 32px rgba(15,23,42,.16); }
+    .report-page .reader iframe { display: block; width: 100%; height: min(920px, 82vh); min-height: 620px;
+      border: 0; border-radius: 8px; background: #fff; }
+    .report-page .cta { margin-top: 40px; background: #0f172a; color: #fff; border-radius: 14px;
+      padding: 26px 28px; display: flex; align-items: center; gap: 24px; }
+    .report-page .cta h3 { margin: 0; font-size: 20px; }
+    .report-page .cta p { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.5; }
+    .report-page .cta-actions { margin-left: auto; display: flex; gap: 12px; flex-shrink: 0; }
+    .report-page .cta a { background: #f43f5e; color: #fff; text-decoration: none; font-weight: 700;
+      font-size: 15px; padding: 12px 22px; border-radius: 999px; white-space: nowrap; }
+    .report-page .cta a.secondary { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+    .report-page .foot { margin: 36px 0 40px; font-size: 13px; color: #94a3b8; text-align: center; }
+    .report-page a:focus-visible { outline: 3px solid #0e7c86; outline-offset: 4px; }
+    @media (max-width: 1000px) {
+      .report-page .hero h1 { font-size: clamp(36px, 4.8vw, 58px); }
+    }
+    @media (max-width: 768px) {
+      .report-page .wrap { padding-left: 20px; padding-right: 20px; }
+      .report-page .site-header .wrap { flex-wrap: wrap; gap: 10px 16px; }
+      .report-page .site-header a { padding: 9px 12px; font-size: 12px; }
+      .report-page .site-header-nav a { padding: 9px 14px; }
+      .report-page .site-header-title { flex-basis: 100%; order: 2; line-height: 1.4; }
+      .report-page .site-header-nav { margin-left: auto; }
+      .report-page .hero-inner { padding: 54px 20px 46px; }
+      .report-page .hero h1 { font-size: clamp(32px, 6vw, 46px); }
+      .report-page .hero .lede { font-size: 17px; }
+      .report-page .cards, .report-page .contents { grid-template-columns: 1fr; }
+      .report-page .reader { padding: 8px; }
+      .report-page .reader iframe { height: 72vh; min-height: 520px; }
+      .report-page .cta { align-items: flex-start; flex-direction: column; gap: 18px; padding: 24px; }
+      .report-page .cta-actions { margin-left: 0; flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+      .report-page .site-header .wrap { column-gap: 8px; }
+      .report-page .site-header a { padding: 9px 9px; font-size: 11px; }
+      .report-page .site-header-nav a { padding: 9px 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="report-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../">← Back to Team Portfolio</a>
+      <span class="site-header-title">Team Report — Tesla, Inc. (NASDAQ: TSLA)</span>
+      <nav class="site-header-nav" aria-label="Report navigation"><a href="Group_05_Tesla.pdf" download>Download PDF</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-kicker">Group 5 · BUSI4543 Corporate Finance</div>
+        <h1 id="hero-title">Buy-side equity research report: Tesla, Inc.</h1>
+        <div class="zh" lang="zh-CN">特斯拉（TSLA）投资价值研究 · 小组最终报告</div>
+        <p class="lede">A five-part assessment of Tesla’s business strategy, governance, market risk, capital structure and valuation.</p>
+        <div class="meta">Final submitted report · 27 pages · Data cut-off: FY2021–FY2025 and 9M ended 30 September 2026; market data to 30 October 2026</div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note">This page presents the team’s final submitted report without changing its contents. The report advises against a core position, limits any tactical allocation to ≤1.5% of NAV, and does not recommend shorting.</div>
+
+      <section class="sec" aria-labelledby="conclusion-title">
+        <h2 id="conclusion-title">The conclusion in brief</h2>
+        <div class="sub">The report’s position-sizing conclusion, stated in its own terms.</div>
+        <div class="cards">
+          <article class="card">
+            <div class="num">01 · CORE POSITION</div>
+            <h3>No core position</h3>
+            <p>The report advises against initiating a core equity position in Tesla.</p>
+          </article>
+          <article class="card">
+            <div class="num">02 · TACTICAL LIMIT</div>
+            <h3>≤1.5% of NAV</h3>
+            <p>Any tactical allocation is restricted to an illustrative risk budget of no more than 1.5% of NAV.</p>
+          </article>
+          <article class="card">
+            <div class="num">03 · SHORTING</div>
+            <h3>No short</h3>
+            <p>The report does not recommend shorting, citing severe asymmetric upside and short-squeeze risk.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="contents-title">
+        <h2 id="contents-title">Inside the report</h2>
+        <div class="sub">Five analytical sections, followed by the conclusion and references.</div>
+        <div class="contents">
+          <article>
+            <div class="num">SECTION 1</div>
+            <h3>Business strategy and financial performance</h3>
+            <p>Segment performance, margin change, energy storage, cash generation and competitive position.</p>
+          </article>
+          <article>
+            <div class="num">SECTION 2</div>
+            <h3>Corporate governance and ownership control</h3>
+            <p>Ownership structure, founder influence, contestability and social responsibility.</p>
+          </article>
+          <article>
+            <div class="num">SECTION 3</div>
+            <h3>Risk and return</h3>
+            <p>CAPM estimation, market exposure, diversification and risk-adjusted performance.</p>
+          </article>
+          <article>
+            <div class="num">SECTION 4</div>
+            <h3>Capital structure, financing and cost of capital</h3>
+            <p>Financing choices, the move to investment grade and the cost of capital.</p>
+          </article>
+          <article>
+            <div class="num">SECTION 5</div>
+            <h3>Investment returns and valuation</h3>
+            <p>Core DCF, real-options valuation, SOTP bridge, position sizing and a ten-year M&amp;A appraisal.</p>
+          </article>
+          <article>
+            <div class="num">SECTION 6</div>
+            <h3>Conclusion and investment recommendation</h3>
+            <p>The team’s final synthesis and position-sizing recommendation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="reader-title">
+        <h2 id="reader-title">Read the final report</h2>
+        <div class="sub">The complete 27-page submitted PDF is embedded below.</div>
+        <div class="reader">
+          <iframe src="Group_05_Tesla.pdf" title="Group 5 final report on Tesla, Inc. (PDF)"></iframe>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="download-title">
+        <div>
+          <h3 id="download-title">Group_05_Tesla.pdf</h3>
+          <p>Final submitted version · 27 pages · PDF</p>
+        </div>
+        <div class="cta-actions">
+          <a class="secondary" href="Group_05_Tesla.pdf" target="_blank" rel="noopener">Open PDF</a>
+          <a href="Group_05_Tesla.pdf" download>Download PDF</a>
+        </div>
+      </section>
+
+      <footer class="foot">BUSI4543 Corporate Finance · Group 5 · Nottingham University Business School China</footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

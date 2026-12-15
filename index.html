@@ -265,9 +265,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
     .presentation-link:hover { background: #f43f5e; }
     .presentation-link:focus-visible { outline: 2px solid #fda4af; outline-offset: 4px; }
     .members-module { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
       .home-main { padding: 32px 24px; }
-      .home-modules { grid-template-columns: 340px minmax(0, 1fr); gap: 40px; }
+      .home-modules {
+        grid-template-columns: 300px minmax(500px, 1fr) 300px;
+        gap: 28px;
+        max-width: 1460px;
+      }
+      .presentation-module { max-width: none; }
     }
     @media (max-width: 380px) { .presentation-module { padding: 24px; } }
   </style>
@@ -310,12 +315,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
     <main class="home-main">
       <div class="home-modules">
         <section class="presentation-module cyber-glass" aria-labelledby="presentation-module-title" lang="en">
-          <h2 id="presentation-module-title" class="font-display-tech">Team Presentation</h2>
-          <p class="presentation-subtitle">The Investment Case · Tesla (TSLA)</p>
-          <p class="presentation-meta font-mono-tech">19 Nov 2026 · 20 minutes + 10 minutes Q&amp;A</p>
-          <p class="presentation-thesis font-display-tech">Tesla's value is shifting from cars to options</p>
-          <a class="presentation-link" href="presentation/">View the presentation →</a>
-          <a class="presentation-link" href="Group_05_Tesla.pdf" style="margin-left:10px">Read the final report (PDF) →</a>
+            <h2 id="presentation-module-title" class="font-display-tech">Team Presentation</h2>
+            <p class="presentation-subtitle">The Investment Case · Tesla (TSLA)</p>
+            <p class="presentation-meta font-mono-tech">19 Nov 2026 · 20 minutes + 10 minutes Q&amp;A</p>
+            <p class="presentation-thesis font-display-tech">Tesla's value is shifting from cars to options</p>
+            <a class="presentation-link" href="presentation/">View the presentation →</a>
         </section>
 
         <section class="members-module select-none" aria-labelledby="members-title">
@@ -363,6 +367,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
           <span class="font-semibold text-white">Tesla</span> from strategy, governance, risk and capital-structure perspectives.
         </p>
       </div>
+        </section>
+
+        <section class="presentation-module cyber-glass" aria-labelledby="report-module-title" lang="en">
+          <h2 id="report-module-title" class="font-display-tech">Team Report</h2>
+          <p class="presentation-subtitle">Buy-Side Equity Research · Tesla, Inc. (NASDAQ: TSLA)</p>
+          <p class="presentation-meta font-mono-tech">Final submitted report · 27 pages · PDF</p>
+          <p class="presentation-thesis font-display-tech">No core position; tactical allocation ≤1.5% NAV</p>
+          <a class="presentation-link" href="report/">Read the final report →</a>
         </section>
       </div>
     </main>
